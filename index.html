@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ikram Ul Haque | Senior Electrical Supervisor</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- Load Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // A strong, "copper/industrial" accent color
+                        'primary': {
+                            '500': '#f59e0b', // amber-500
+                            '600': '#d97706', // amber-600
+                        },
+                        // Dark background colors
+                        'dark-900': '#0f172a', // slate-900
+                        'dark-800': '#1e293b', // slate-800
+                        'dark-700': '#334155', // slate-700
+                        // Text colors
+                        'light-100': '#f1f5f9', // slate-100
+                        'light-200': '#e2e8f0', // slate-200
+                        'light-300': '#cbd5e1', // slate-300
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-dark-900 */
+        }
+        
+        /* For the scroll-reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active nav link style */
+        .nav-active {
+            color: #f59e0b !important; /* primary-500 */
+            font-weight: 600;
+        }
+        .nav-active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #f59e0b; /* primary-500 */
+            transform: scaleX(1);
+        }
+        
+        /* Style for the timeline */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: -31px;
+            width: 20px;
+            height: 20px;
+            background-color: #1e293b; /* dark-800 */
+            border: 4px solid #f59e0b; /* primary-500 */
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Gradient line for section headings */
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #f59e0b; /* primary-500 */
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body class="bg-dark-900 text-light-200 leading-relaxed">
+
+    <!-- Header & Navigation -->
+    <header class="bg-dark-900/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300 border-b border-dark-700/50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo / Name -->
+            <a href="#home" class="text-xl font-bold text-white tracking-tight">
+                Muhammad Ikram <span class="text-primary-500">Ul Haque</span>
+            </a>
+            
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-btn" class="md:hidden text-3xl text-light-100 z-50">
+                <i class='bx bx-menu'></i>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <div id="desktop-nav" class="hidden md:flex space-x-6 lg:space-x-8">
+                <a href="#home" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Home</a>
+                <a href="#about" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">About</a>
+                <a href="#expertise" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Expertise</a>
+                <a href="#projects" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Projects</a>
+                <a href="#timeline" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Timeline</a>
+                <a href="#contact" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Contact</a>
+            </div>
+            
+            <!-- Mobile Navigation (Popup) -->
+            <div id="mobile-menu" class="fixed inset-0 bg-dark-900 z-40 flex-col items-center justify-center space-y-8 text-2xl hidden">
+                <a href="#home" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Home</a>
+                <a href="#about" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">About</a>
+                <a href="#expertise" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Expertise</a>
+                <a href="#projects" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Projects</a>
+                <a href="#timeline" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Timeline</a>
+                <a href="#contact" class="text-light-200 hover:text-primary-500 transition duration-300 nav-link">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <!-- Section 1: Hero -->
+        <section id="home" class="min-h-[calc(100vh-80px)] flex flex-col justify-center py-20">
+            <div class="max-w-5xl mx-auto text-center">
+                <span class="text-primary-500 font-semibold text-lg">Senior Electrical Supervisor</span>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-light-100 my-4">
+                    Powering Major Projects for 27+ Years.
+                </h1>
+                <p class="text-light-200 max-w-3xl mx-auto mt-6 text-lg sm:text-xl">
+                    Spearheading the implementation and oversight of complex, high-voltage electrical systems for industrial, commercial, and substation projects.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#projects" class="px-8 py-3 bg-primary-500 text-dark-900 font-bold rounded-md hover:bg-primary-600 transition duration-300 text-lg">
+                        View Project Highlights
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 text-center reveal">
+                <div class="bg-dark-800 p-6 rounded-lg shadow-lg border-t-4 border-primary-500">
+                    <div class="text-4xl font-bold text-primary-500 mb-2">27+</div>
+                    <div class="text-lg font-semibold text-light-100">Years of Experience</div>
+                </div>
+                <div class="bg-dark-800 p-6 rounded-lg shadow-lg border-t-4 border-primary-500">
+                    <div class="text-4xl font-bold text-primary-500 mb-2">132KV</div>
+                    <div class="text-lg font-semibold text-light-100">High-Voltage Substation Lead</div>
+                </div>
+                <div class="bg-dark-800 p-6 rounded-lg shadow-lg border-t-4 border-primary-500">
+                    <div class="text-4xl font-bold text-primary-500 mb-2">3</div>
+                    <div class="text-lg font-semibold text-light-100">Industrial & Commercial Sectors</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: About -->
+        <section id="about" class="py-20 lg:py-32 reveal">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <img src="https://placehold.co/400x400/1e293b/f59e0b?text=M.I.H&font=inter" 
+                         alt="Muhammad Ikram Ul Haque"
+                         class="w-80 h-80 rounded-full border-8 border-dark-800 shadow-2xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e293b/f59e0b?text=M.I.H&font=inter';">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-light-100 mb-6">
+                        A <span class="text-primary-500">Visionary MEP Leader</span>
+                    </h2>
+                    <p class="text-lg text-light-300 mb-4">
+                        With over two and a half decades in the field, I am a highly accomplished Senior Electrical Engineer specializing in the implementation and oversight of sophisticated electrical systems.
+                    </p>
+                    <p class="text-lg text-light-300 mb-4">
+                        My career is defined by a proven ability to leverage strong administrative, managerial, and communication skills to lead diverse teams, ensure project success, and deliver exceptional results on time and within budget.
+                    </p>
+                    <p class="text-lg text-light-300">
+                        I thrive as a problem-solving powerhouse, methodically tackling complex challenges with a keen eye for detail and an unwavering focus on quality and safety.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 3: Core Expertise -->
+        <section id="expertise" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-light-100 mb-16 section-heading">
+                Core <span class="text-primary-500">Expertise</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project & Team Leadership -->
+                <div class="bg-dark-800 p-8 rounded-lg shadow-lg hover:shadow-primary-500/10 transition-shadow duration-300 transform hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <i class='bx bx-sitemap text-primary-500 text-5xl mr-4'></i>
+                        <h3 class="text-2xl font-bold text-light-100">Project Leadership</h3>
+                    </div>
+                    <ul class="space-y-2 text-light-300 list-disc list-inside pl-4">
+                        <li>High-Value Project Oversight</li>
+                        <li>Strategic Scheduling</li>
+                        <li>Resource & Cost Management</li>
+                        <li>Team Leadership & Supervision</li>
+                        <li>Employee Training & Development</li>
+                    </ul>
+                </div>
+
+                <!-- Technical & Engineering -->
+                <div class="bg-dark-800 p-8 rounded-lg shadow-lg hover:shadow-primary-500/10 transition-shadow duration-300 transform hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <i class='bx bx-chip text-primary-500 text-5xl mr-4'></i>
+                        <h3 class="text-2xl font-bold text-light-100">Technical Engineering</h3>
+                    </div>
+                    <ul class="space-y-2 text-light-300 list-disc list-inside pl-4">
+                        <li>Substation (AIS & GIS) Expertise</li>
+                        <li>HV/MV/LV Systems</li>
+                        <li>Electrical Fault Diagnosis</li>
+                        <li>Electrical Testing & Commissioning</li>
+                        <li>SF6 Breakers & Switchgears</li>
+                    </ul>
+                </div>
+
+                <!-- Operations & Quality -->
+                <div class="bg-dark-800 p-8 rounded-lg shadow-lg hover:shadow-primary-500/10 transition-shadow duration-300 transform hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <i class='bx bx-check-shield text-primary-500 text-5xl mr-4'></i>
+                        <h3 class="text-2xl font-bold text-light-100">Operations & Quality</h3>
+                    </div>
+                    <ul class="space-y-2 text-light-300 list-disc list-inside pl-4">
+                        <li>Health & Safety Protocol (HSE)</li>
+                        <li>Quality Assurance & Control</li>
+                        <li>Administrative Operations</li>
+                        <li>Reporting & Documentation</li>
+                        <li>Performance Analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Project Highlights -->
+        <section id="projects" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-light-100 mb-16 section-heading">
+                Project <span class="text-primary-500">Highlights</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1: Spinning Mill -->
+                <div class="bg-dark-800 rounded-lg shadow-lg overflow-hidden flex flex-col hover:shadow-primary-500/10 transition-shadow duration-300 reveal">
+                    <img src="https://placehold.co/600x400/1e293b/f59e0b?text=Industrial+Plant&font=inter" 
+                         alt="400 Crore Rupee Spinning Mill" class="w-full h-64 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-light-100 mb-3">400 Crore Spinning Mill</h3>
+                        <p class="text-sm font-semibold text-primary-500 mb-2">A.A. Spinning Mills Pvt. Ltd</p>
+                        <p class="text-light-300 mb-4 flex-grow">
+                            Spearheaded the entire electrical infrastructure for a massive 52,000-spindle spinning mill. This included managing the construction of a 132KV (20/26 MVA) substation, installing 5 MVA backup generation, and overseeing all power/control panel installations.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">132KV Substation</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">Industrial</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">5 MVA Generation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Substation Expansion -->
+                <div class="bg-dark-800 rounded-lg shadow-lg overflow-hidden flex flex-col hover:shadow-primary-500/10 transition-shadow duration-300 reveal">
+                    <img src="https://placehold.co/600x400/1e293b/f59e0b?text=Substation&font=inter" 
+                         alt="Thaqeef Substation Expansion" class="w-full h-64 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-light-100 mb-3">Thaqeef Substation Expansion</h3>
+                        <p class="text-sm font-semibold text-primary-500 mb-2">Nour Energy, Saudi Arabia</p>
+                        <p class="text-light-300 mb-4 flex-grow">
+                            Led the high-profile expansion of the Thaqeef Substation. Oversaw the installation of a high-capacity 50 MVA transformer (110kV/33kV) and all associated critical equipment, including 33kV switchgears, AC/DC systems, and a complete 110kV bay with SF6 circuit breakers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">50 MVA Transformer</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">110kV Bay</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">SF6 Breakers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Large-Scale Infrastructure -->
+                <div class="bg-dark-800 rounded-lg shadow-lg overflow-hidden flex flex-col hover:shadow-primary-500/10 transition-shadow duration-300 reveal">
+                    <img src="https://placehold.co/600x400/1e293b/f59e0b?text=Infrastructure&font=inter" 
+                         alt="Makkah-Jeddah Expressway" class="w-full h-64 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-light-100 mb-3">Infrastructure & Commercial</h3>
+                        <p class="text-sm font-semibold text-primary-500 mb-2">Bemco Bin Laden Group, Saudi Arabia</p>
+                        <p class="text-light-300 mb-4 flex-grow">
+                            Directed electrical works for numerous high-profile projects, including the Gateway Project on the Makkah-Jeddah Expressway, the Muhammad Bin Fahd Palace in Al Riyadh, and multi-story commercial buildings (Dar ul Taqwa, Dar ul Eman) in Al Madinah.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">Infrastructure</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">Commercial</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">MV/LV Panels</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Industrial Maintenance -->
+                <div class="bg-dark-800 rounded-lg shadow-lg overflow-hidden flex flex-col hover:shadow-primary-500/10 transition-shadow duration-300 reveal">
+                    <img src="https://placehold.co/600x400/1e293b/f59e0b?text=CMMS&font=inter" 
+                         alt="CMMS Implementation" class="w-full h-64 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-light-100 mb-3">Industrial Maintenance & CMMS</h3>
+                        <p class="text-sm font-semibold text-primary-500 mb-2">Infinity Group of Industries, Pakistan</p>
+                        <p class="text-light-300 mb-4 flex-grow">
+                            Managed complex electrical installations and relocations for industrial machinery. Coordinated all repairs using Computerized Maintenance Management Systems (CMMS) to streamline processes and maximize equipment uptime. Delivered safety briefings and mentored junior engineers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">CMMS</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">Maintenance</span>
+                            <span class="bg-dark-900 text-primary-500 text-xs font-mono px-3 py-1 rounded-full">Mentorship</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Experience & Education Timeline -->
+        <section id="timeline" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-light-100 mb-20 section-heading">
+                Career & Education <span class="text-primary-500">Timeline</span>
+            </h2>
+            
+            <div class="relative max-w-3xl mx-auto border-l-2 border-dark-700 pl-10">
+                <!-- Work History -->
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">Dec 2023 - Feb 2024</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">Senior Electrical Supervisor</h3>
+                    <p class="text-lg font-semibold text-light-300">Al Mayal - Al Ula, Saudi Arabia</p>
+                </div>
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">Sep 2018 - Nov 2023</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">Electrical Engineer</h3>
+                    <p class="text-lg font-semibold text-light-300">Infinity Group of Industries - Lahore, Pakistan</p>
+                </div>
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">Dec 2014 - Jul 2018</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">Site Engineer</h3>
+                    <p class="text-lg font-semibold text-light-300">Nour Energy - Saudi Arabia</p>
+                </div>
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">Jan 2005 - Jul 2014</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">Senior Electrical Supervisor</h3>
+                    <p class="text-lg font-semibold text-light-300">A.A. Spinning Mills Pvt. Ltd - Faisalabad, Pakistan</p>
+                </div>
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">Sep 1996 - Dec 2004</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">Electrical Supervisor</h3>
+                    <p class="text-lg font-semibold text-light-300">Bemco Bin Laden (Electro Mechanical Group) - Saudi Arabia</p>
+                </div>
+
+                <!-- Education -->
+                <div class="mb-12 relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">2006 - 2008</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">B-TECH (Electronics)</h3>
+                    <p class="text-lg font-semibold text-light-300">Preston University, Faisalabad, Pakistan</p>
+                </div>
+                <div class="relative timeline-item reveal">
+                    <span class="text-sm font-mono text-primary-500">1991 - 1994</span>
+                    <h3 class="text-2xl font-bold text-light-100 mt-1">DAE (Electrical)</h3>
+                    <p class="text-lg font-semibold text-light-300">Govt. College of Technology Samanabad, Faisalabad, Pakistan</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Contact -->
+        <section id="contact" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-light-100 mb-16 section-heading">
+                Get In <span class="text-primary-500">Touch</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <p class="text-lg text-light-200 mb-8">
+                        I am currently based in Saudi Arabia and am available for challenging senior-level opportunities and complex projects.
+                        <br/><br/>
+                        Please feel free to reach out to discuss how my experience can deliver exceptional results for your team.
+                    </p>
+                    <div class="space-y-6">
+                        <a href="mailto:ikramulhaquemuhammad@gmail.com" class="flex items-center group">
+                            <i class='bx bxs-envelope text-primary-500 text-3xl mr-4 group-hover:scale-110 transition-transform'></i>
+                            <span class="text-light-100 text-lg group-hover:text-primary-500 transition-colors">ikramulhaquemuhammad@gmail.com</span>
+                        </a>
+                        <a href="tel:+9660530576680" class="flex items-center group">
+                            <i class='bx bxs-phone text-primary-500 text-3xl mr-4 group-hover:scale-110 transition-transform'></i>
+                            <span class="text-light-100 text-lg group-hover:text-primary-500 transition-colors">+966 0530576680</span>
+                        </a>
+                        <div class="flex items-center">
+                            <i class='bx bxs-map text-primary-500 text-3xl mr-4'></i>
+                            <span class="text-light-100 text-lg">Al Ula, Saudi Arabia</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <form id="contact-form" class="space-y-4 reveal">
+                    <div>
+                        <label for="name" class="block text-sm font-semibold text-primary-500 mb-2">Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full bg-dark-800 border-2 border-dark-700 rounded-md py-3 px-4 text-light-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-primary-500 mb-2">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full bg-dark-800 border-2 border-dark-700 rounded-md py-3 px-4 text-light-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-primary-500 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="w-full bg-dark-800 border-2 border-dark-700 rounded-md py-3 px-4 text-light-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-4 bg-primary-500 text-dark-900 font-bold rounded-md hover:bg-primary-600 transition duration-300">
+                        Send Message
+                    </button>
+                    <!-- Custom message box for success/error -->
+                    <div id="form-message" class="hidden mt-4 p-3 rounded-md text-center"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-dark-800 border-t border-dark-700">
+        <div class="container mx-auto px-6 text-center text-light-300">
+            <p>&copy; 2025 Muhammad Ikram Ul Haque. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = menuBtn.querySelector('i');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+                
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.remove('bx-x');
+                    menuIcon.classList.add('bx-menu');
+                } else {
+                    menuIcon.classList.remove('bx-menu');
+                    menuIcon.classList.add('bx-x');
+                }
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    menuIcon.classList.remove('bx-x');
+                    menuIcon.classList.add('bx-menu');
+                });
+            });
+
+            // --- Scroll Animations ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+            
+            // --- Active Nav Link on Scroll ---
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const headerHeight = document.querySelector('header').offsetHeight;
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - headerHeight - 1) { 
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('nav-active');
+                    }
+                });
+                
+                // Special case for home
+                if (current === 'home') {
+                    document.querySelector('.nav-link[href="#home"]').classList.add('nav-active');
+                }
+            });
+
+            // --- Contact Form Message (No actual submission) ---
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+                
+                // Show a success message
+                formMessage.textContent = 'Message sent successfully!';
+                formMessage.classList.remove('hidden', 'bg-red-500');
+                formMessage.classList.add('bg-green-500', 'text-white');
+                
+                // Clear the form
+                contactForm.reset();
+
+                // Hide the message after 3 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 3000);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
